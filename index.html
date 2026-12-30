@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mémo Brevet - Fiches de révision interactives</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            colors: {
+              bgBase: "#F8FAFC",
+              mintSoft: "#E6F9F0",
+              mintAccent: "#10B981",
+              skySoft: "#E0F2FE",
+              skyAccent: "#0EA5E9",
+              lavenderSoft: "#F3E8FF",
+              lavenderAccent: "#8B5CF6",
+              peachSoft: "#FFF1E6",
+              peachAccent: "#F97316",
+              roseSoft: "#FFE4E6",
+              roseAccent: "#E11D48",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #f8fafc;
+        color: #1e293b;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Hide horizontal scrollbar on filter rows on mobile */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Subtle entrance animation for cards */
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-card-in {
+        animation: cardIn 0.22s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen antialiased pb-14">
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+      <!-- 1. Header & Search Bar -->
+      <header class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+          <div>
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-lavenderSoft text-lavenderAccent mb-3"
+            >
+              <span>🎓</span> Collège • 4e &amp; 3e
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">Mémo Brevet</h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-xl leading-relaxed">
+              Des fiches interactives, claires et fun pour réviser sans stress. Choisis ton niveau, ta matière et lance-toi !
+            </p>
+          </div>
+
+          <!-- Compact Live Stats -->
+          <div class="flex items-center gap-3 self-start md:self-center">
+            <div class="bg-mintSoft/80 border border-emerald-200/70 rounded-2xl px-4 py-3 text-center min-w-[100px]">
+              <p class="font-display text-2xl font-extrabold text-emerald-700 leading-none" id="stat-available">1</p>
+              <p class="text-[11px] font-semibold text-emerald-800/80 mt-1">Disponible(s)</p>
+            </div>
+            <div class="bg-skySoft/80 border border-sky-200/70 rounded-2xl px-4 py-3 text-center min-w-[100px]">
+              <p class="font-display text-2xl font-extrabold text-sky-700 leading-none" id="stat-found">0</p>
+              <p class="text-[11px] font-semibold text-sky-800/80 mt-1">Affichée(s)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-time Search Bar -->
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder='Rechercher une notion (ex: "Pythagore", "fractions", "relatifs"...)'
+            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-skyAccent focus:ring-4 focus:ring-skySoft transition-all"
+            aria-label="Rechercher une fiche de révision"
+          />
+        </div>
+      </header>
+
+      <!-- 2. Combinable Filters (Level + Subject) -->
+      <section class="bg-white/90 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100 mb-6 space-y-4">
+        <!-- Level Filters -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 shrink-0 w-16">Niveau</span>
+          <div id="level-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="h-px bg-slate-100"></div>
+
+        <!-- Subject Filters -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 shrink-0 w-16">Matière</span>
+          <div id="subject-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Cards Grid -->
+      <main>
+        <div class="flex items-center justify-between mb-4 px-1">
+          <h2 class="font-display text-lg font-bold text-slate-800" id="grid-heading">Toutes les fiches</h2>
+          <button
+            id="inline-reset-btn"
+            type="button"
+            class="hidden text-xs font-semibold text-sky-600 hover:text-sky-800 underline underline-offset-2 transition-colors"
+          >
+            Réinitialiser les filtres
+          </button>
+        </div>
+
+        <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Cards rendered dynamically by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden bg-white rounded-3xl p-8 sm:p-10 text-center border border-dashed border-slate-200 mt-4">
+          <div class="text-4xl mb-3">🔍</div>
+          <h3 class="font-display text-lg font-bold text-slate-800 mb-1">Aucune fiche trouvée</h3>
+          <p class="text-sm text-slate-500 max-w-sm mx-auto mb-5">
+            Essaie un autre mot-clé ou change de niveau / matière pour afficher les fiches correspondantes.
+          </p>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-skyAccent text-white text-sm font-bold shadow-sm hover:bg-sky-600 transition-colors"
+          >
+            <span>🔄</span> Réinitialiser les filtres
+          </button>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-12 text-center text-xs text-slate-400">Mémo Brevet • Portail statique prêt pour GitHub Pages</footer>
+    </div>
+
+    <script>
+      // =========================================================================
+      // CONFIGURATION DES FICHES
+      // Pour ajouter une nouvelle fiche sur GitHub Pages, ajoute simplement un
+      // objet dans ce tableau ! Passe statut: "disponible" et renseigne lien.
+      // =========================================================================
+      const fiches = [
+        // --- 4e : Mathématiques ---
+        {
+          titre: "Racines carrées",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "🌱",
+          resume: "Carrés parfaits, encadrement et valeurs approchées.",
+          statut: "disponible",
+          lien: "maths/4e/racines-carrees-4e.html",
+        },
+        {
+          titre: "Théorème de Pythagore",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "📐",
+          resume: "Calculer une longueur dans un triangle rectangle et utiliser la réciproque.",
+          statut: "disponible",
+          lien: "maths/4e/pythagore-4e.html",
+        },
+        {
+          titre: "Le théorème de Thalès",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "📏",
+          resume: "Calculer une longueur dans des triangles emboîtés.",
+          statut: "disponible",
+          lien: "maths/4e/thales-4e.html",
+        },
+        {
+          titre: "Nombres relatifs",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "➕",
+          resume: "Maîtriser les additions, soustractions, multiplications et règles des signes.",
+          statut: "disponible",
+          lien: "maths/4e/relatifs-4e.html",
+        },
+        {
+          titre: "Fractions",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "🍰",
+          resume: "Mettre au même dénominateur, multiplier et diviser sans se tromper.",
+          statut: "disponible",
+          lien: "maths/4e/fractions-4e.html",
+        },
+        {
+          titre: "Puissances",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "🚀",
+          resume: "Puissances de 10, règles de calcul et notation scientifique.",
+          statut: "disponible",
+          lien: "maths/4e/puissances-4e.html",
+        },
+        {
+          titre: "Calcul littéral",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "🔤",
+          resume: "Développer, factoriser et réduire des expressions avec x.",
+          statut: "disponible",
+          lien: "maths/4e/calcul-litteral-4e.html",
+        },
+        {
+          titre: "Équations",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "⚖️",
+          resume: "Résoudre une équation du 1er degré et vérifier la solution.",
+          statut: "disponible",
+          lien: "maths/4e/equations-4e.html",
+        },
+        {
+          titre: "Proportionnalité",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "📊",
+          resume: "Produit en croix, pourcentages et situations concrètes.",
+          statut: "disponible",
+          lien: "maths/4e/proportionnalite-4e.html",
+        },
+        {
+          titre: "Les automatismes",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "⚡",
+          resume: "Les réflexes de calcul sans calculatrice.",
+          statut: "disponible",
+          lien: "maths/4e/automatismes-4e.html",
+        },
+        {
+          titre: "Le cosinus",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "📐",
+          resume: "Calculer une longueur ou un angle.",
+          statut: "disponible",
+          lien: "maths/4e/cosinus-4e.html",
+        },
+        {
+          titre: "Les statistiques",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "📊",
+          resume: "Moyenne, médiane, étendue et fréquence.",
+          statut: "disponible",
+          lien: "maths/4e/statistiques-4e.html",
+        },
+        {
+          titre: "Les probabilités",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "🎲",
+          resume: "Mesurer la chance qu'un événement se produise.",
+          statut: "disponible",
+          lien: "maths/4e/probabilites-4e.html",
+        },
+        {
+          titre: "Les translations",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "➡️",
+          resume: "Faire glisser une figure sans la tourner.",
+          statut: "disponible",
+          lien: "maths/4e/translations-4e.html",
+        },
+        {
+          titre: "Pyramides et cônes",
+          niveau: "4e",
+          matiere: "Mathématiques",
+          emoji: "🔺",
+          resume: "Reconnaître ces solides et calculer leur volume.",
+          statut: "disponible",
+          lien: "maths/4e/pyramides-cones-4e.html",
+        },
+
+        // --- 4e : Physique - Chimie ---
+        {
+          titre: "La loi d'Ohm",
+          niveau: "4e",
+          matiere: "Physique-Chimie",
+          emoji: "⚡",
+          resume: "Comprendre U = R × I et convertir facilement les unités.",
+          statut: "disponible",
+          lien: "physique-chimie/4e/loi-ohm-4e.html",
+        },
+        {
+          titre: "La masse volumique",
+          niveau: "4e",
+          matiere: "Physique-Chimie",
+          emoji: "⚖️",
+          resume: "Masse, volume, et ce qui flotte ou coule.",
+          statut: "disponible",
+          lien: "physique-chimie/4e/masse-volumique-4e.html",
+        },
+        {
+          titre: "La vitesse",
+          niveau: "4e",
+          matiere: "Physique-Chimie",
+          emoji: "🚴",
+          resume: "Relier distance, durée et vitesse.",
+          statut: "disponible",
+          lien: "physique-chimie/4e/vitesse-4e.html",
+        },
+        {
+          titre: "Les combustions",
+          niveau: "4e",
+          matiere: "Physique-Chimie",
+          emoji: "🔥",
+          resume: "Ce qu'il faut pour brûler, et ce que cela produit.",
+          statut: "disponible",
+          lien: "physique-chimie/4e/combustions-4e.html",
+        },
+        {
+          titre: "La lumière",
+          niveau: "4e",
+          matiere: "Physique-Chimie",
+          emoji: "🔦",
+          resume: "Sources, ombres et vitesse de la lumière.",
+          statut: "disponible",
+          lien: "physique-chimie/4e/lumiere-4e.html",
+        },
+
+        // --- 4e : Histoire - Géographie ---
+        {
+          titre: "La Révolution et l'Empire",
+          niveau: "4e",
+          matiere: "Histoire-Géo",
+          emoji: "🏰",
+          resume: "De 1789 à 1815 : repères et notions clés.",
+          statut: "disponible",
+          lien: "histoire-geographie/4e/revolution-empire-4e.html",
+        },
+        {
+          titre: "Les Lumières",
+          niveau: "4e",
+          matiere: "Histoire-Géo",
+          emoji: "🕯️",
+          resume: "Les philosophes et leurs idées au XVIIIe siècle.",
+          statut: "disponible",
+          lien: "francais/4e/lumieres-4e.html",
+        },
+        {
+          titre: "La révolution industrielle",
+          niveau: "4e",
+          matiere: "Histoire-Géo",
+          emoji: "🏭",
+          resume: "Machines, usines et nouvelle société au XIXe siècle.",
+          statut: "disponible",
+          lien: "histoire-geographie/4e/revolution-industrielle-4e.html",
+        },
+        {
+          titre: "Les conquêtes coloniales",
+          niveau: "4e",
+          matiere: "Histoire-Géo",
+          emoji: "🌍",
+          resume: "Les empires coloniaux au XIXe siècle.",
+          statut: "disponible",
+          lien: "histoire-geographie/4e/colonisations-4e.html",
+        },
+        {
+          titre: "L'urbanisation du monde",
+          niveau: "4e",
+          matiere: "Histoire-Géo",
+          emoji: "🏙️",
+          resume: "Métropoles, mégapoles et bidonvilles.",
+          statut: "disponible",
+          lien: "histoire-geographie/4e/urbanisation-4e.html",
+        },
+        {
+          titre: "La mondialisation",
+          niveau: "4e",
+          matiere: "Histoire-Géo",
+          emoji: "🚢",
+          resume: "Un monde relié par les échanges.",
+          statut: "disponible",
+          lien: "histoire-geographie/4e/mondialisation-4e.html",
+        },
+
+        // --- 4e : Français ---
+        {
+          titre: "L'accord du participe passé",
+          niveau: "4e",
+          matiere: "Français",
+          emoji: "✍️",
+          resume: "Accorder avec être et avec avoir.",
+          statut: "disponible",
+          lien: "francais/4e/participe-passe-4e.html",
+        },
+        {
+          titre: "Les temps du récit",
+          niveau: "4e",
+          matiere: "Français",
+          emoji: "📖",
+          resume: "Imparfait et passé simple.",
+          statut: "disponible",
+          lien: "francais/4e/temps-du-recit-4e.html",
+        },
+        {
+          titre: "Les figures de style",
+          niveau: "4e",
+          matiere: "Français",
+          emoji: "✍️",
+          resume: "Métaphore, comparaison, hyperbole et anaphore pour l'analyse de texte.",
+          statut: "disponible",
+          lien: "francais/4e/figures-de-style-4e.html",
+        },
+        {
+          titre: "Voix active et voix passive",
+          niveau: "4e",
+          matiere: "Français",
+          emoji: "🔄",
+          resume: "Qui fait l'action, qui la subit ?",
+          statut: "disponible",
+          lien: "francais/4e/voix-passive-4e.html",
+        },
+        {
+          titre: "Les propositions",
+          niveau: "4e",
+          matiere: "Français",
+          emoji: "🧱",
+          resume: "Indépendante, principale et subordonnée.",
+          statut: "disponible",
+          lien: "francais/4e/propositions-4e.html",
+        },
+
+        // 4e - SVT
+        {
+          titre: "Les séismes et volcans",
+          niveau: "4e",
+          matiere: "SVT",
+          emoji: "🌋",
+          resume: "Plaques tectoniques, risques sismiques et types d'éruptions.",
+          statut: "disponible",
+          lien: "svt/4e/seismes-volcans-4e.html",
+        },
+        {
+          titre: "Le système nerveux",
+          niveau: "4e",
+          matiere: "SVT",
+          emoji: "🧠",
+          resume: "Du signal reçu au mouvement.",
+          statut: "disponible",
+          lien: "svt/4e/systeme-nerveux-4e.html",
+        },
+        {
+          titre: "Puberté et reproduction",
+          niveau: "4e",
+          matiere: "SVT",
+          emoji: "🌱",
+          resume: "Les changements du corps et la reproduction humaine.",
+          statut: "disponible",
+          lien: "svt/4e/reproduction-4e.html",
+        },
+
+        // --- 4e : Anglais ---
+        {
+          titre: "Le prétérit",
+          niveau: "4e",
+          matiere: "Anglais",
+          emoji: "🇬🇧",
+          resume: "Verbes réguliers, irréguliers, questions et négation.",
+          statut: "disponible",
+          lien: "anglais/4e/preterit-4e.html",
+        },
+        {
+          titre: "Comparatifs et superlatifs",
+          niveau: "4e",
+          matiere: "Anglais",
+          emoji: "🇬🇧",
+          resume: "Comparer des personnes et des choses.",
+          statut: "disponible",
+          lien: "anglais/4e/comparatifs-4e.html",
+        },
+
+        // --- 3e : Mathématiques ---
+        {
+          titre: "Théorème de Thalès",
+          niveau: "3e",
+          matiere: "Mathématiques",
+          emoji: "📏",
+          resume: "Triangles emboîtés, papillon et agrandissements-réductions.",
+          statut: "bientot",
+          lien: "",
+        },
+        {
+          titre: "Fonctions linéaires et affines",
+          niveau: "3e",
+          matiere: "Mathématiques",
+          emoji: "📈",
+          resume: "Image, antécédent et lecture graphique de droites.",
+          statut: "bientot",
+          lien: "",
+        },
+        {
+          titre: "Trigonométrie",
+          niveau: "3e",
+          matiere: "Mathématiques",
+          emoji: "🔺",
+          resume: "Cosinus, sinus et tangente avec le mémo SOH-CAH-TOA.",
+          statut: "bientot",
+          lien: "",
+        },
+
+        // --- Autres matières (aperçu du portail) ---
+        {
+          titre: "La Première Guerre mondiale",
+          niveau: "3e",
+          matiere: "Histoire-Géo",
+          emoji: "🌍",
+          resume: "Dates clés, tranchées, civils et conséquences de 1914-1918.",
+          statut: "bientot",
+          lien: "",
+        },
+      ];
+
+      // Palette pastel dédiée par matière
+      const subjectStyles = {
+        Mathématiques: { badge: "bg-lavenderSoft text-lavenderAccent", dot: "bg-lavenderAccent" },
+        Français: { badge: "bg-roseSoft text-roseAccent", dot: "bg-roseAccent" },
+        "Histoire-Géo": { badge: "bg-peachSoft text-peachAccent", dot: "bg-peachAccent" },
+        "Physique-Chimie": { badge: "bg-skySoft text-skyAccent", dot: "bg-skyAccent" },
+        SVT: { badge: "bg-mintSoft text-emerald-700", dot: "bg-mintAccent" },
+        Anglais: { badge: "bg-amber-100 text-amber-700", dot: "bg-amber-500" },
+      };
+
+      const levels = ["Tous", "4e", "3e"];
+      const subjects = ["Toutes", "Mathématiques", "Français", "Histoire-Géo", "Physique-Chimie", "SVT", "Anglais"];
+
+      // État des filtres
+      let activeLevel = "Tous";
+      let activeSubject = "Toutes";
+      let searchQuery = "";
+
+      // Références DOM
+      const levelFiltersEl = document.getElementById("level-filters");
+      const subjectFiltersEl = document.getElementById("subject-filters");
+      const searchInputEl = document.getElementById("search-input");
+      const cardsGridEl = document.getElementById("cards-grid");
+      const emptyStateEl = document.getElementById("empty-state");
+      const statAvailableEl = document.getElementById("stat-available");
+      const statFoundEl = document.getElementById("stat-found");
+      const gridHeadingEl = document.getElementById("grid-heading");
+      const resetFiltersBtn = document.getElementById("reset-filters-btn");
+      const inlineResetBtn = document.getElementById("inline-reset-btn");
+
+      // Normalise une chaîne pour une recherche insensible aux accents et à la casse
+      function normalizeText(str) {
+        return str
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      // Génère les pilules de filtre de niveau
+      function renderLevelFilters() {
+        levelFiltersEl.innerHTML = "";
+        levels.forEach((level) => {
+          const isActive = activeLevel === level;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = level;
+          btn.className = isActive
+            ? "whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-skyAccent text-white shadow-sm transition-all"
+            : "whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/80 transition-all";
+          btn.addEventListener("click", () => {
+            activeLevel = level;
+            renderLevelFilters();
+            renderCards();
+          });
+          levelFiltersEl.appendChild(btn);
+        });
+      }
+
+      // Génère les pilules de filtre de matière
+      function renderSubjectFilters() {
+        subjectFiltersEl.innerHTML = "";
+        subjects.forEach((subject) => {
+          const isActive = activeSubject === subject;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = subject;
+          btn.className = isActive
+            ? "whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-lavenderAccent text-white shadow-sm transition-all"
+            : "whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/80 transition-all";
+          btn.addEventListener("click", () => {
+            activeSubject = subject;
+            renderSubjectFilters();
+            renderCards();
+          });
+          subjectFiltersEl.appendChild(btn);
+        });
+      }
+
+      // Affiche les cartes filtrées et met à jour les compteurs
+      function renderCards() {
+        const normalizedQuery = normalizeText(searchQuery.trim());
+
+        const filtered = fiches.filter((fiche) => {
+          const matchLevel = activeLevel === "Tous" || fiche.niveau === activeLevel;
+          const matchSubject = activeSubject === "Toutes" || fiche.matiere === activeSubject;
+          const searchable = normalizeText(`${fiche.titre} ${fiche.resume} ${fiche.matiere} ${fiche.niveau}`);
+          const matchSearch = normalizedQuery === "" || searchable.includes(normalizedQuery);
+          return matchLevel && matchSubject && matchSearch;
+        });
+
+        // Mise à jour des compteurs
+        const totalAvailable = fiches.filter((f) => f.statut === "disponible").length;
+        statAvailableEl.textContent = String(totalAvailable);
+        statFoundEl.textContent = String(filtered.length);
+
+        // Titre dynamique et bouton de réinitialisation discret
+        const hasActiveFilter = activeLevel !== "Tous" || activeSubject !== "Toutes" || normalizedQuery !== "";
+        inlineResetBtn.classList.toggle("hidden", !hasActiveFilter);
+
+        if (!hasActiveFilter) {
+          gridHeadingEl.textContent = "Toutes les fiches";
+        } else {
+          gridHeadingEl.textContent = `${filtered.length} fiche${filtered.length > 1 ? "s" : ""} trouvée${filtered.length > 1 ? "s" : ""}`;
+        }
+
+        // Affichage de l'état vide si aucun résultat
+        if (filtered.length === 0) {
+          cardsGridEl.innerHTML = "";
+          emptyStateEl.classList.remove("hidden");
+          return;
+        }
+
+        emptyStateEl.classList.add("hidden");
+        cardsGridEl.innerHTML = "";
+
+        // Trie pour afficher les fiches "disponible" en premier
+        const sorted = [...filtered].sort((a, b) => {
+          if (a.statut === b.statut) return 0;
+          return a.statut === "disponible" ? -1 : 1;
+        });
+
+        sorted.forEach((fiche) => {
+          const style = subjectStyles[fiche.matiere] || { badge: "bg-slate-100 text-slate-600", dot: "bg-slate-400" };
+          const isAvailable = fiche.statut === "disponible";
+
+          const wrapper = document.createElement(isAvailable ? "a" : "div");
+          if (isAvailable) {
+            wrapper.href = fiche.lien;
+            wrapper.className =
+              "animate-card-in group bg-white rounded-3xl p-5 shadow-sm border border-emerald-200/80 hover:border-emerald-300 hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between h-full cursor-pointer";
+          } else {
+            wrapper.className =
+              "animate-card-in bg-white/75 rounded-3xl p-5 border border-slate-200/70 flex flex-col justify-between h-full opacity-80";
+          }
+
+          wrapper.innerHTML = `
+          <div>
+            <!-- Badges Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
+                  ${fiche.niveau}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${style.badge}">
+                  ${fiche.matiere}
+                </span>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                isAvailable ? "bg-mintSoft text-emerald-700" : "bg-slate-100 text-slate-500"
+              }">
+                <span class="w-1.5 h-1.5 rounded-full ${isAvailable ? "bg-mintAccent" : "bg-slate-400"}"></span>
+                ${isAvailable ? "Disponible" : "Bientôt"}
+              </span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-start gap-3 mb-2">
+              <span class="w-10 h-10 shrink-0 rounded-2xl ${isAvailable ? "bg-slate-50" : "bg-slate-100/70 grayscale-[35%]"} flex items-center justify-center text-xl">
+                ${fiche.emoji}
+              </span>
+              <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-800 leading-snug pt-1 ${
+                isAvailable ? "group-hover:text-sky-700 transition-colors" : "text-slate-600"
+              }">
+                ${fiche.titre}
+              </h3>
+            </div>
+
+            <!-- Short Summary -->
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              ${fiche.resume}
+            </p>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+            ${
+              isAvailable
+                ? `<span class="text-emerald-700">Ouvrir la fiche</span><span class="text-emerald-600 group-hover:translate-x-1 transition-transform">→</span>`
+                : `<span class="text-slate-400 font-semibold">En cours de création</span>`
+            }
+          </div>
+        `;
+
+          cardsGridEl.appendChild(wrapper);
+        });
+      }
+
+      // Réinitialise tous les filtres et la recherche
+      function resetFilters() {
+        activeLevel = "Tous";
+        activeSubject = "Toutes";
+        searchQuery = "";
+        searchInputEl.value = "";
+        renderLevelFilters();
+        renderSubjectFilters();
+        renderCards();
+      }
+
+      // Écouteurs d'événements
+      searchInputEl.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderCards();
+      });
+
+      resetFiltersBtn.addEventListener("click", resetFilters);
+      inlineResetBtn.addEventListener("click", resetFilters);
+
+      // Initialisation
+      renderLevelFilters();
+      renderSubjectFilters();
+      renderCards();
+    </script>
+  </body>
+</html>

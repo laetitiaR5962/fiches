@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mémo Brevet • Les nombres relatifs (4e)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            bgBase: '#F8FAFC',
+            mintSoft: '#E6F9F0',
+            mintAccent: '#10B981',
+            skySoft: '#E0F2FE',
+            skyAccent: '#0EA5E9',
+            lavenderSoft: '#F3E8FF',
+            lavenderAccent: '#8B5CF6',
+            peachSoft: '#FFF1E6',
+            peachAccent: '#F97316',
+            roseSoft: '#FFE4E6',
+            roseAccent: '#E11D48',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 3D Flip Cards */
+    .perspective {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Accordion Chevron Rotation */
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbar on mobile tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Fade-in animation for tab switching */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-12">
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto w-full p-4 sm:p-6">
+
+    <!-- Discreet Back Link -->
+    <div class="mb-3 px-1">
+      <a href="../../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-500 hover:text-sky-600 transition-colors">
+        <span>←</span> Retour au menu
+      </a>
+    </div>
+
+    <!-- 1. Header -->
+    <header class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-100 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-lavenderSoft text-lavenderAccent">
+          <span>🔢</span> Maths • 4e
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-mintSoft text-emerald-700">
+          ✨ Objectif Brevet
+        </span>
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+        Les nombres relatifs
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Addition, soustraction, multiplication, division : maîtrise la règle des signes en 2 minutes et évite les pièges du Brevet !
+      </p>
+    </header>
+
+    <!-- 2. Navigation Tabs -->
+    <nav class="sticky top-3 z-20 mb-6" aria-label="Sections de la fiche">
+      <div class="bg-white/90 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-slate-200/70 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button data-tab="essentiel" class="tab-btn flex-1 min-w-[105px] whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-skyAccent text-white shadow-sm">
+          💡 L'essentiel
+        </button>
+        <button data-tab="flashcards" class="tab-btn flex-1 min-w-[115px] whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          🃏 Cartes Flash
+        </button>
+        <button data-tab="pieges" class="tab-btn flex-1 min-w-[95px] whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          ⚠️ Pièges
+        </button>
+        <button data-tab="quiz" class="tab-btn flex-1 min-w-[105px] whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          🎯 Mini-Quiz
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- 3. Section: L'essentiel -->
+      <section id="section-essentiel" class="tab-panel animate-fade-up space-y-5">
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-3 text-sm text-slate-700 leading-relaxed"><h2 class="font-display text-lg font-bold text-slate-800">🧩 Pour bien comprendre</h2><p>Un <b>nombre relatif</b> a un signe : positif (+5) ou négatif (−5). Pense au thermomètre : au-dessus ou au-dessous de zéro.</p><p>La <b>distance à zéro</b> est le nombre sans son signe : pour −8 comme pour +8, c’est 8.</p><p>L’<b>opposé</b> d’un nombre a la même distance à zéro et le signe contraire : l’opposé de −9 est +9.</p></div>
+
+        <!-- Carte 1 : Addition & Soustraction -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-skySoft text-skyAccent flex items-center justify-center text-base font-bold">±</span>
+            <h2 class="font-display text-lg font-bold text-slate-800">Addition &amp; Soustraction</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <!-- Même signe -->
+            <div class="bg-mintSoft/70 border border-emerald-200/80 rounded-2xl p-4 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Même signe</p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                On <strong>garde le signe commun</strong> et on <strong>additionne</strong> les distances à zéro.
+              </p>
+              <div class="bg-white/90 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-emerald-800">
+                (-4) + (-3) = <span class="font-extrabold">-7</span>
+              </div>
+            </div>
+
+            <!-- Signes contraires -->
+            <div class="bg-lavenderSoft/70 border border-purple-200/80 rounded-2xl p-4 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-purple-700">Signes contraires</p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                On garde le signe du nombre qui a la <strong>plus grande distance à zéro</strong> et on <strong>soustrait</strong>.
+              </p>
+              <div class="bg-white/90 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-purple-900">
+                (+8) + (-5) = <span class="font-extrabold">+3</span>
+              </div>
+            </div>
+
+            <!-- Soustraction -->
+            <div class="bg-skySoft/70 border border-sky-200/80 rounded-2xl p-4 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-700">Soustraire un nombre</p>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Soustraire un nombre relatif revient à <strong>ajouter son opposé</strong>.
+              </p>
+              <div class="bg-white/90 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-sky-900">
+                (-4) - (-9) = (-4) + (+9) = <span class="font-extrabold">+5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte 2 : Multiplication & Division -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-lavenderSoft text-lavenderAccent flex items-center justify-center text-base font-bold">×÷</span>
+            <h2 class="font-display text-lg font-bold text-slate-800">Multiplication &amp; Division (Règle des signes)</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+            <!-- Visual Sign Table -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-mintSoft border border-emerald-200 rounded-2xl p-3.5 text-center">
+                <p class="font-display text-lg font-extrabold text-emerald-700">(+) × (+) = +</p>
+                <p class="text-xs text-emerald-800/80 mt-0.5">Mêmes signes → positif</p>
+              </div>
+              <div class="bg-mintSoft border border-emerald-200 rounded-2xl p-3.5 text-center">
+                <p class="font-display text-lg font-extrabold text-emerald-700">(−) × (−) = +</p>
+                <p class="text-xs text-emerald-800/80 mt-0.5">Mêmes signes → positif</p>
+              </div>
+              <div class="bg-peachSoft border border-orange-200 rounded-2xl p-3.5 text-center">
+                <p class="font-display text-lg font-extrabold text-orange-700">(+) × (−) = −</p>
+                <p class="text-xs text-orange-800/80 mt-0.5">Signes contraires → négatif</p>
+              </div>
+              <div class="bg-peachSoft border border-orange-200 rounded-2xl p-3.5 text-center">
+                <p class="font-display text-lg font-extrabold text-orange-700">(−) × (+) = −</p>
+                <p class="text-xs text-orange-800/80 mt-0.5">Signes contraires → négatif</p>
+              </div>
+            </div>
+
+            <!-- Rule of negative factors -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3">
+              <p class="font-display font-bold text-slate-800 text-sm sm:text-base">
+                Produit de plusieurs facteurs
+              </p>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                On compte uniquement le <strong>nombre de facteurs négatifs</strong> :
+              </p>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-center gap-2.5 bg-mintSoft/80 px-3 py-2 rounded-xl text-emerald-900">
+                  <span class="font-extrabold text-emerald-700">PAIR</span> → résultat <strong>positif (+)</strong>
+                </li>
+                <li class="flex items-center gap-2.5 bg-peachSoft/80 px-3 py-2 rounded-xl text-orange-900">
+                  <span class="font-extrabold text-orange-700">IMPAIR</span> → résultat <strong>négatif (−)</strong>
+                </li>
+              </ul>
+              <p class="text-xs text-slate-500">
+                La règle des signes est exactement la même pour la <strong>division</strong> !
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte 3 : Priorités opératoires -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-peachSoft text-peachAccent flex items-center justify-center text-base">🏆</span>
+            <h2 class="font-display text-lg font-bold text-slate-800">Priorités opératoires</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5 text-center">
+              <span class="inline-flex w-7 h-7 rounded-full bg-lavenderAccent text-white font-bold text-xs items-center justify-center mb-2">1</span>
+              <p class="font-display font-bold text-slate-800 text-sm">Parenthèses</p>
+              <p class="text-xs text-slate-500 mt-1">De l'intérieur vers l'extérieur</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5 text-center">
+              <span class="inline-flex w-7 h-7 rounded-full bg-skyAccent text-white font-bold text-xs items-center justify-center mb-2">2</span>
+              <p class="font-display font-bold text-slate-800 text-sm">Puissances</p>
+              <p class="text-xs text-slate-500 mt-1">Ex. : (-3)², 2³…</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5 text-center">
+              <span class="inline-flex w-7 h-7 rounded-full bg-mintAccent text-white font-bold text-xs items-center justify-center mb-2">3</span>
+              <p class="font-display font-bold text-slate-800 text-sm">× et ÷</p>
+              <p class="text-xs text-slate-500 mt-1">De gauche à droite</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5 text-center">
+              <span class="inline-flex w-7 h-7 rounded-full bg-peachAccent text-white font-bold text-xs items-center justify-center mb-2">4</span>
+              <p class="font-display font-bold text-slate-800 text-sm">+ et −</p>
+              <p class="text-xs text-slate-500 mt-1">De gauche à droite</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 4. Section: Cartes Flash (4 Flip Cards) -->
+      <section id="section-flashcards" class="tab-panel hidden animate-fade-up">
+        <div class="text-center mb-4">
+          <p class="text-sm text-slate-600">Touche ou clique sur chaque carte pour la retourner et vérifier ta réponse ! 👆</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <!-- Card 1 -->
+          <div class="flip-card perspective h-52 cursor-pointer group" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-white rounded-2xl p-5 shadow-sm border border-sky-200/80 flex flex-col justify-between items-center text-center group-hover:shadow-md transition-shadow">
+                <span class="px-2.5 py-1 rounded-full bg-skySoft text-skyAccent text-xs font-bold">Carte 1/4</span>
+                <p class="font-display font-bold text-slate-800 text-xl">
+                  (-4) - (-9) = ?
+                </p>
+                <span class="text-xs font-medium text-slate-400">Voir la réponse →</span>
+              </div>
+              <div class="flip-card-back bg-skySoft rounded-2xl p-5 shadow-sm border border-sky-300 flex flex-col justify-between items-center text-center">
+                <span class="px-2.5 py-1 rounded-full bg-white text-skyAccent text-xs font-bold">Réponse</span>
+                <div>
+                  <p class="font-display text-2xl font-extrabold text-sky-900 mb-1">+5</p>
+                  <p class="text-xs sm:text-sm text-slate-700">Soustraire (-9) revient à ajouter son opposé (+9) : (-4) + (+9) = +5.</p>
+                </div>
+                <span class="text-xs text-sky-700 font-semibold">↺ Retourner</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flip-card perspective h-52 cursor-pointer group" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-white rounded-2xl p-5 shadow-sm border border-purple-200/80 flex flex-col justify-between items-center text-center group-hover:shadow-md transition-shadow">
+                <span class="px-2.5 py-1 rounded-full bg-lavenderSoft text-lavenderAccent text-xs font-bold">Carte 2/4</span>
+                <p class="font-display font-bold text-slate-800 text-xl">
+                  (-3) × (-5) × (-2) = ?
+                </p>
+                <span class="text-xs font-medium text-slate-400">Voir la réponse →</span>
+              </div>
+              <div class="flip-card-back bg-lavenderSoft rounded-2xl p-5 shadow-sm border border-purple-300 flex flex-col justify-between items-center text-center">
+                <span class="px-2.5 py-1 rounded-full bg-white text-lavenderAccent text-xs font-bold">Réponse</span>
+                <div>
+                  <p class="font-display text-2xl font-extrabold text-purple-900 mb-1">-30</p>
+                  <p class="text-xs sm:text-sm text-slate-700">3 facteurs négatifs (impair) → signe −. Et 3 × 5 × 2 = 30.</p>
+                </div>
+                <span class="text-xs text-purple-700 font-semibold">↺ Retourner</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flip-card perspective h-52 cursor-pointer group" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-white rounded-2xl p-5 shadow-sm border border-emerald-200/80 flex flex-col justify-between items-center text-center group-hover:shadow-md transition-shadow">
+                <span class="px-2.5 py-1 rounded-full bg-mintSoft text-mintAccent text-xs font-bold">Carte 3/4</span>
+                <p class="font-display font-bold text-slate-800 text-lg leading-snug">
+                  Quel est le signe de (-1) puissance 2026 ?
+                </p>
+                <span class="text-xs font-medium text-slate-400">Voir la réponse →</span>
+              </div>
+              <div class="flip-card-back bg-mintSoft rounded-2xl p-5 shadow-sm border border-emerald-300 flex flex-col justify-between items-center text-center">
+                <span class="px-2.5 py-1 rounded-full bg-white text-mintAccent text-xs font-bold">Réponse</span>
+                <div>
+                  <p class="font-display text-2xl font-extrabold text-emerald-800 mb-1">Positif (+)</p>
+                  <p class="text-xs sm:text-sm text-slate-700">L'exposant 2026 est pair, donc (-1)<sup>2026</sup> = +1.</p>
+                </div>
+                <span class="text-xs text-emerald-700 font-semibold">↺ Retourner</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flip-card perspective h-52 cursor-pointer group" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-white rounded-2xl p-5 shadow-sm border border-orange-200/80 flex flex-col justify-between items-center text-center group-hover:shadow-md transition-shadow">
+                <span class="px-2.5 py-1 rounded-full bg-peachSoft text-peachAccent text-xs font-bold">Carte 4/4</span>
+                <p class="font-display font-bold text-slate-800 text-xl">
+                  (-12) ÷ (+4) = ?
+                </p>
+                <span class="text-xs font-medium text-slate-400">Voir la réponse →</span>
+              </div>
+              <div class="flip-card-back bg-peachSoft rounded-2xl p-5 shadow-sm border border-orange-300 flex flex-col justify-between items-center text-center">
+                <span class="px-2.5 py-1 rounded-full bg-white text-peachAccent text-xs font-bold">Réponse</span>
+                <div>
+                  <p class="font-display text-2xl font-extrabold text-orange-900 mb-1">-3</p>
+                  <p class="text-xs sm:text-sm text-slate-700">Signes contraires → résultat négatif. Et 12 ÷ 4 = 3.</p>
+                </div>
+                <span class="text-xs text-orange-700 font-semibold">↺ Retourner</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Section: Pièges à éviter (Strictly Closed Accordions by Default) -->
+      <section id="section-pieges" class="tab-panel hidden animate-fade-up space-y-3">
+        <div class="bg-peachSoft/70 border border-orange-200 rounded-2xl p-4 mb-4 flex items-center gap-3">
+          <span class="text-2xl">🛡️</span>
+          <p class="text-sm text-slate-700">
+            Ces 3 erreurs font perdre des points faciles sur les nombres relatifs. Clique sur chaque titre pour ouvrir l'explication !
+          </p>
+        </div>
+
+        <!-- Trap 1 -->
+        <div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">1</span>
+              <span class="font-display font-bold text-slate-800 text-sm sm:text-base">
+                Confondre la règle de l'addition et de la multiplication
+              </span>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content hidden px-5 pb-4 pt-3 border-t border-orange-100 text-sm text-slate-600 space-y-2">
+            <p>"Moins par moins donne plus" ne s'applique <strong>pas</strong> à l'addition ! Dans <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">-3 - 5</code>, on additionne deux pertes : on obtient <strong>-8</strong>, et surtout pas +8.</p>
+            <p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">
+              ✅ Réflexe : pense à l'argent ou à la température ! Il fait -3°C, la température baisse de 5°C → il fait -8°C.
+            </p>
+          </div>
+        </div>
+
+        <!-- Trap 2 -->
+        <div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">2</span>
+              <span class="font-display font-bold text-slate-800 text-sm sm:text-base">
+                Oublier les parenthèses avec un carré
+              </span>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content hidden px-5 pb-4 pt-3 border-t border-orange-100 text-sm text-slate-600 space-y-2">
+            <p>Sans parenthèses, le carré ne s'applique qu'au nombre 3 :</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li><code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">-3² = -(3 × 3) = -9</code></li>
+              <li><code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">(-3)² = (-3) × (-3) = +9</code></li>
+            </ul>
+            <p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">
+              ✅ Réflexe : mets toujours des parenthèses quand tu élèves un nombre négatif au carré (y compris à la calculatrice !).
+            </p>
+          </div>
+        </div>
+
+        <!-- Trap 3 -->
+        <div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">3</span>
+              <span class="font-display font-bold text-slate-800 text-sm sm:text-base">
+                Ne pas changer le signe après un moins devant une parenthèse
+              </span>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content hidden px-5 pb-4 pt-3 border-t border-orange-100 text-sm text-slate-600 space-y-2">
+            <p>Un signe <strong>"−"</strong> devant une parenthèse change le signe de <strong>tous</strong> les termes à l'intérieur quand on supprime les parenthèses.</p>
+            <p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">
+              ✅ Exemple : 5 - (2 - 7) = 5 - 2 + 7 = <strong>10</strong> (et non 5 - 2 - 7).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Section: Mini-Quiz -->
+      <section id="section-quiz" class="tab-panel hidden animate-fade-up space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ton score</p>
+            <p class="font-display text-xl font-extrabold text-slate-800">
+              <span id="quiz-score" class="text-mintAccent">0</span> / 4
+            </p>
+          </div>
+          <button id="restart-quiz" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+            🔄 Recommencer le quiz
+          </button>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
+
+        <div id="quiz-finish" class="hidden rounded-2xl p-5 text-center border transition-all"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-xs text-slate-400">
+      Fiche mémo interactive • Niveau 4e • Programme officiel
+    </footer>
+  </div>
+
+  <script>
+    // --- 1. Main Section Tabs Logic ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+
+        tabButtons.forEach((b) => {
+          b.classList.remove('bg-skyAccent', 'text-white', 'shadow-sm', 'font-bold');
+          b.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+        });
+        btn.classList.add('bg-skyAccent', 'text-white', 'shadow-sm', 'font-bold');
+        btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === `section-${target}`) {
+            panel.classList.remove('hidden');
+            panel.classList.remove('animate-fade-up');
+            void panel.offsetWidth;
+            panel.classList.add('animate-fade-up');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // --- 2. Accordion Logic (strictly hidden when closed) ---
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const content = item.querySelector('.accordion-content');
+        const isOpen = item.classList.toggle('is-open');
+        content.classList.toggle('hidden', !isOpen);
+      });
+    });
+
+    // --- 3. Interactive Mini-Quiz Logic ---
+    const quizData = [
+      {
+        question: "Combien vaut (-7) + (-4) ?",
+        options: ["-11", "+11", "-3"],
+        correctIndex: 0,
+        explanation: "Même signe (négatif) : on garde le signe − et on additionne 7 + 4 = 11."
+      },
+      {
+        question: "Combien vaut (-6) × (-5) ?",
+        options: ["-30", "+30", "-11"],
+        correctIndex: 1,
+        explanation: "Produit de deux nombres négatifs → résultat positif ! 6 × 5 = 30."
+      },
+      {
+        question: "Quelle est la valeur de -3² ?",
+        options: ["+9", "-6", "-9"],
+        correctIndex: 2,
+        explanation: "Sans parenthèses, le carré ne s'applique qu'au 3 : -(3 × 3) = -9."
+      },
+      {
+        question: "Calcule 10 - 2 × (-3) en respectant les priorités :",
+        options: ["-24", "16", "4"],
+        correctIndex: 1,
+        explanation: "Multiplication prioritaire : 2 × (-3) = -6. Puis 10 - (-6) = 10 + 6 = 16."
+      }
+    ];
+
+    let score = 0;
+    let answeredCount = 0;
+
+    const quizContainer = document.getElementById('quiz-container');
+    const scoreEl = document.getElementById('quiz-score');
+    const finishBanner = document.getElementById('quiz-finish');
+    const restartBtn = document.getElementById('restart-quiz');
+
+    function renderQuiz() {
+      score = 0;
+      answeredCount = 0;
+      scoreEl.textContent = '0';
+      finishBanner.classList.add('hidden');
+      quizContainer.innerHTML = '';
+
+      quizData.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-100';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'font-display font-bold text-slate-800 text-sm sm:text-base mb-3.5';
+        qTitle.innerHTML = `<span class="text-lavenderAccent mr-1.5">Q${qIndex + 1}.</span> ${item.question}`;
+        card.appendChild(qTitle);
+
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
+
+        const feedback = document.createElement('div');
+        feedback.className = 'hidden mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-xl';
+
+        item.options.forEach((optText, oIndex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-skySoft/60 hover:border-sky-300 transition-all text-left sm:text-center';
+          btn.textContent = optText;
+
+          btn.addEventListener('click', () => {
+            if (card.dataset.answered === 'true') return;
+            card.dataset.answered = 'true';
+            answeredCount++;
+
+            const allBtns = optionsGrid.querySelectorAll('button');
+            allBtns.forEach((b, idx) => {
+              b.disabled = true;
+              b.classList.remove('hover:bg-skySoft/60', 'hover:border-sky-300');
+              if (idx === item.correctIndex) {
+                b.className = 'px-3.5 py-2.5 rounded-xl border-2 border-emerald-400 bg-mintSoft text-emerald-900 text-sm font-bold text-left sm:text-center';
+              } else if (idx === oIndex && oIndex !== item.correctIndex) {
+                b.className = 'px-3.5 py-2.5 rounded-xl border-2 border-rose-300 bg-rose-50 text-rose-800 text-sm font-bold text-left sm:text-center';
+              } else {
+                b.classList.add('opacity-50');
+              }
+            });
+
+            if (oIndex === item.correctIndex) {
+              score++;
+              scoreEl.textContent = String(score);
+              feedback.className = 'mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-xl bg-mintSoft text-emerald-900 border border-emerald-200';
+              feedback.textContent = `Bravo ! ${item.explanation}`;
+            } else {
+              feedback.className = 'mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-xl bg-peachSoft text-orange-900 border border-orange-200';
+              feedback.textContent = `Pas tout à fait ! ${item.explanation}`;
+            }
+
+            if (answeredCount === quizData.length) {
+              showFinishBanner();
+            }
+          });
+
+          optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+        card.appendChild(feedback);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    function showFinishBanner() {
+      finishBanner.classList.remove('hidden');
+      if (score === 4) {
+        finishBanner.className = 'rounded-2xl p-5 text-center border bg-mintSoft border-emerald-200 text-emerald-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">🎉 Carton plein ! 4/4</p><p class="text-sm">Tu maîtrises parfaitement les nombres relatifs !</p>`;
+      } else if (score >= 2) {
+        finishBanner.className = 'rounded-2xl p-5 text-center border bg-skySoft border-sky-200 text-sky-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">👏 Bien joué ! ${score}/4</p><p class="text-sm">Jette un œil à l'onglet Pièges et retente le sans-faute.</p>`;
+      } else {
+        finishBanner.className = 'rounded-2xl p-5 text-center border bg-lavenderSoft border-purple-200 text-purple-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">💪 Bon début ! ${score}/4</p><p class="text-sm">Relis les Cartes Flash puis clique sur Recommencer le quiz !</p>`;
+      }
+    }
+
+    restartBtn.addEventListener('click', renderQuiz);
+
+    // Initialize quiz
+    renderQuiz();
+  </script>
+</body>
+</html>

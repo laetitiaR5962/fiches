@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mémo Brevet • Les temps du récit (4e)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            bgBase: '#F8FAFC',
+            mintSoft: '#E6F9F0',
+            mintAccent: '#10B981',
+            skySoft: '#E0F2FE',
+            skyAccent: '#0EA5E9',
+            lavenderSoft: '#F3E8FF',
+            lavenderAccent: '#8B5CF6',
+            peachSoft: '#FFF1E6',
+            peachAccent: '#F97316',
+            roseSoft: '#FFE4E6',
+            roseAccent: '#E11D48',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 3D Flip Cards */
+    .perspective {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Accordion Chevron Rotation */
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbar on mobile tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Fade-in animation for tab switching */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-12">
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto w-full p-4 sm:p-6">
+
+    <!-- Discreet Back Link -->
+    <div class="mb-3 px-1">
+      <a href="../../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-500 hover:text-sky-600 transition-colors">
+        <span>←</span> Retour au menu
+      </a>
+    </div>
+
+    <!-- 1. Header -->
+    <header class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-100 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-lavenderSoft text-lavenderAccent">
+          <span>📖</span> Français • 4e
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-mintSoft text-emerald-700">
+          ✨ Objectif Brevet
+        </span>
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">Les temps du récit</h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Imparfait et passé simple : lequel choisir ?</p>
+    </header>
+
+    <!-- 2. Navigation Tabs -->
+    <nav class="sticky top-3 z-20 mb-6" aria-label="Sections de la fiche">
+      <div class="bg-white/90 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-slate-200/70 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button data-tab="essentiel" class="tab-btn flex-1 min-w-[105px] whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-skyAccent text-white shadow-sm">
+          💡 L'essentiel
+        </button>
+        <button data-tab="flashcards" class="tab-btn flex-1 min-w-[115px] whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          🃏 Cartes Flash
+        </button>
+        <button data-tab="pieges" class="tab-btn flex-1 min-w-[95px] whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          ⚠️ Pièges
+        </button>
+        <button data-tab="quiz" class="tab-btn flex-1 min-w-[105px] whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          🎯 Mini-Quiz
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- 3. Section: L'essentiel -->
+      <section id="section-essentiel" class="tab-panel animate-fade-up space-y-5"><div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-3 text-sm text-slate-700 leading-relaxed"><h2 class="font-display text-lg font-bold text-slate-800">🧩 Pour bien comprendre</h2><p>Dans un récit au passé, l’<b>imparfait</b> plante le décor : description, habitude, action qui dure.</p><p>Le <b>passé simple</b> fait avancer l’histoire : une action soudaine, terminée. On le lit surtout dans les livres.</p><p>Exemple : « Il <b>pleuvait</b> (décor). Soudain, la porte <b>claqua</b> (événement). »</p></div>
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-3 text-sm text-slate-700"><h2 class="font-display text-lg font-bold text-slate-800">🗂️ En un tableau</h2><div class="overflow-x-auto"><table class="w-full border-collapse text-sm"><tr><th class="border border-slate-300 px-3 py-2 text-center bg-skySoft"></th><th class="border border-slate-300 px-3 py-2 text-center bg-skySoft">Imparfait</th><th class="border border-slate-300 px-3 py-2 text-center bg-skySoft">Passé simple</th></tr><tr><td class="border border-slate-300 px-3 py-2 text-center">Sert à</td><td class="border border-slate-300 px-3 py-2 text-center">Décor, description, habitude</td><td class="border border-slate-300 px-3 py-2 text-center">Action soudaine et terminée</td></tr><tr><td class="border border-slate-300 px-3 py-2 text-center">Indices</td><td class="border border-slate-300 px-3 py-2 text-center">chaque jour, souvent</td><td class="border border-slate-300 px-3 py-2 text-center">soudain, tout à coup</td></tr><tr><td class="border border-slate-300 px-3 py-2 text-center">il (être)</td><td class="border border-slate-300 px-3 py-2 text-center">était</td><td class="border border-slate-300 px-3 py-2 text-center">fut</td></tr></table></div></div>
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-3 text-sm text-slate-700 leading-relaxed"><h2 class="font-display text-lg font-bold text-slate-800">🕰️ Terminaisons de l’imparfait</h2><p>-ais, -ais, -ait, -ions, -iez, -aient.</p><p>Je chantais, nous chantions, ils chantaient.</p></div>
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-3 text-sm text-slate-700 leading-relaxed"><h2 class="font-display text-lg font-bold text-slate-800">⚡ Passé simple : il / ils</h2><p>Verbes en -er : il chanta, ils chantèrent.</p><p>Comme finir : il finit, ils finirent. Prendre : il prit, ils prirent.</p><p>Être : il fut, ils furent. Avoir : il eut, ils eurent. Venir : il vint, ils vinrent.</p></div>
+<div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-100 space-y-3 text-sm text-slate-700 leading-relaxed"><h2 class="font-display text-lg font-bold text-slate-800">🔎 Choisir le temps</h2><div class="bg-skySoft/60 rounded-2xl p-4">Le chat (dormir) quand le téléphone (sonner).</div><ol class="space-y-2.5"><li class="flex gap-3 items-start rounded-xl p-3.5 bg-slate-50"><span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">1</span><div>Dormir : l’action dure déjà, donc imparfait</div></li><li class="flex gap-3 items-start rounded-xl p-3.5 bg-slate-50"><span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">2</span><div>Sonner : événement soudain, donc passé simple</div></li><li class="flex gap-3 items-start rounded-xl p-3.5 bg-mintSoft/80 border border-emerald-200/70"><span class="w-6 h-6 shrink-0 rounded-full bg-mintAccent text-white font-bold text-xs flex items-center justify-center">3</span><div><b>Le chat dormait quand le téléphone sonna.</b></div></li></ol></div>
+</section>
+
+      <!-- 4. Section: Cartes Flash (4 Flip Cards) -->
+      <section id="section-flashcards" class="tab-panel hidden animate-fade-up">
+        <div class="text-center mb-4">
+          <p class="text-sm text-slate-600">Touche ou clique sur chaque carte pour la retourner et vérifier ta réponse ! 👆</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="flip-card perspective h-52 cursor-pointer group" onclick="this.classList.toggle('is-flipped')"><div class="flip-card-inner"><div class="flip-card-front bg-white rounded-2xl p-5 shadow-sm border border-sky-200/80 flex flex-col justify-between items-center text-center"><span class="px-2.5 py-1 rounded-full bg-skySoft text-skyAccent text-xs font-bold">Carte 1/4</span><p class="font-display font-bold text-slate-800 text-lg">Temps de la description ?</p><span class="text-xs text-slate-400">Voir la réponse →</span></div><div class="flip-card-back bg-skySoft rounded-2xl p-5 shadow-sm border border-sky-300 flex flex-col justify-between items-center text-center"><span class="px-2.5 py-1 rounded-full bg-white text-skyAccent text-xs font-bold">Réponse</span><p class="text-sm text-slate-800 font-medium">L’imparfait.</p><span class="text-xs text-sky-700 font-semibold">↺ Retourner</span></div></div></div><div class="flip-card perspective h-52 cursor-pointer group" onclick="this.classList.toggle('is-flipped')"><div class="flip-card-inner"><div class="flip-card-front bg-white rounded-2xl p-5 shadow-sm border border-sky-200/80 flex flex-col justify-between items-center text-center"><span class="px-2.5 py-1 rounded-full bg-skySoft text-skyAccent text-xs font-bold">Carte 2/4</span><p class="font-display font-bold text-slate-800 text-lg">Être au passé simple, il… ?</p><span class="text-xs text-slate-400">Voir la réponse →</span></div><div class="flip-card-back bg-skySoft rounded-2xl p-5 shadow-sm border border-sky-300 flex flex-col justify-between items-center text-center"><span class="px-2.5 py-1 rounded-full bg-white text-skyAccent text-xs font-bold">Réponse</span><p class="text-sm text-slate-800 font-medium">il fut</p><span class="text-xs text-sky-700 font-semibold">↺ Retourner</span></div></div></div><div class="flip-card perspective h-52 cursor-pointer group" onclick="this.classList.toggle('is-flipped')"><div class="flip-card-inner"><div class="flip-card-front bg-white rounded-2xl p-5 shadow-sm border border-sky-200/80 flex flex-col justify-between items-center text-center"><span class="px-2.5 py-1 rounded-full bg-skySoft text-skyAccent text-xs font-bold">Carte 3/4</span><p class="font-display font-bold text-slate-800 text-lg">Ils (arriver), au passé simple ?</p><span class="text-xs text-slate-400">Voir la réponse →</span></div><div class="flip-card-back bg-skySoft rounded-2xl p-5 shadow-sm border border-sky-300 flex flex-col justify-between items-center text-center"><span class="px-2.5 py-1 rounded-full bg-white text-skyAccent text-xs font-bold">Réponse</span><p class="text-sm text-slate-800 font-medium">ils arrivèrent</p><span class="text-xs text-sky-700 font-semibold">↺ Retourner</span></div></div></div><div class="flip-card perspective h-52 cursor-pointer group" onclick="this.classList.toggle('is-flipped')"><div class="flip-card-inner"><div class="flip-card-front bg-white rounded-2xl p-5 shadow-sm border border-sky-200/80 flex flex-col justify-between items-center text-center"><span class="px-2.5 py-1 rounded-full bg-skySoft text-skyAccent text-xs font-bold">Carte 4/4</span><p class="font-display font-bold text-slate-800 text-lg">« Chaque soir, il lisait » : pourquoi l’imparfait ?</p><span class="text-xs text-slate-400">Voir la réponse →</span></div><div class="flip-card-back bg-skySoft rounded-2xl p-5 shadow-sm border border-sky-300 flex flex-col justify-between items-center text-center"><span class="px-2.5 py-1 rounded-full bg-white text-skyAccent text-xs font-bold">Réponse</span><p class="text-sm text-slate-800 font-medium">C’est une habitude.</p><span class="text-xs text-sky-700 font-semibold">↺ Retourner</span></div></div></div>
+
+        </div>
+      </section>
+
+      <!-- 5. Section: Pièges à éviter (Strictly Closed Accordions by Default) -->
+      <section id="section-pieges" class="tab-panel hidden animate-fade-up space-y-3">
+        <div class="bg-peachSoft/70 border border-orange-200 rounded-2xl p-4 mb-4 flex items-center gap-3">
+          <span class="text-2xl">🛡️</span>
+          <p class="text-sm text-slate-700">
+            Ces 3 erreurs font perdre des points faciles. Clique sur chaque titre pour ouvrir l'explication !
+          </p>
+        </div>
+
+        <div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden"><button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3"><span class="flex items-center gap-3"><span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">1</span><span class="font-display font-bold text-slate-800 text-sm sm:text-base">Confondre -ai et -ais</span></span><svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button><div class="accordion-content hidden px-5 pb-4 pt-3 border-t border-orange-100 text-sm text-slate-600 space-y-2"><p>« je chantai » (passé simple) et « je chantais » (imparfait).</p><p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">✅ Remplacer par « il » : chanta ou chantait.</p></div></div><div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden"><button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3"><span class="flex items-center gap-3"><span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">2</span><span class="font-display font-bold text-slate-800 text-sm sm:text-base">Mettre un accent à « il chanta »</span></span><svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button><div class="accordion-content hidden px-5 pb-4 pt-3 border-t border-orange-100 text-sm text-slate-600 space-y-2"><p>Pas d’accent ni de « t ».</p><p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">✅ il chanta.</p></div></div><div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden"><button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3"><span class="flex items-center gap-3"><span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">3</span><span class="font-display font-bold text-slate-800 text-sm sm:text-base">Oublier le i à l’imparfait</span></span><svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button><div class="accordion-content hidden px-5 pb-4 pt-3 border-t border-orange-100 text-sm text-slate-600 space-y-2"><p>« nous criions » prend deux i.</p><p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">✅ Radical « cri » + « ions ».</p></div></div></section>
+
+      <!-- 6. Section: Mini-Quiz -->
+      <section id="section-quiz" class="tab-panel hidden animate-fade-up space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ton score</p>
+            <p class="font-display text-xl font-extrabold text-slate-800">
+              <span id="quiz-score" class="text-mintAccent">0</span> / 4
+            </p>
+          </div>
+          <button id="restart-quiz" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+            🔄 Recommencer le quiz
+          </button>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
+
+        <div id="quiz-finish" class="hidden rounded-2xl p-5 text-center border transition-all"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-xs text-slate-400">
+      Fiche mémo interactive • Niveau 4e • Programme officiel
+    </footer>
+  </div>
+
+  <script>
+    // --- 1. Main Section Tabs Logic ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+
+        tabButtons.forEach((b) => {
+          b.classList.remove('bg-skyAccent', 'text-white', 'shadow-sm', 'font-bold');
+          b.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+        });
+        btn.classList.add('bg-skyAccent', 'text-white', 'shadow-sm', 'font-bold');
+        btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === `section-${target}`) {
+            panel.classList.remove('hidden');
+            panel.classList.remove('animate-fade-up');
+            void panel.offsetWidth;
+            panel.classList.add('animate-fade-up');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // --- 2. Accordion Logic (strictly hidden when closed) ---
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const content = item.querySelector('.accordion-content');
+        const isOpen = item.classList.toggle('is-open');
+        content.classList.toggle('hidden', !isOpen);
+      });
+    });
+
+    // --- 3. Interactive Mini-Quiz Logic ---
+    const quizData = [{"question": "La maison (être) vieille.", "options": ["fut", "était", "sera"], "correctIndex": 1, "explanation": "Description."}, {"question": "Tout à coup, il (crier).", "options": ["criait", "crie", "cria"], "correctIndex": 2, "explanation": "Événement soudain."}, {"question": "Ils (finir), au passé simple", "options": ["finirent", "finissaient", "finèrent"], "correctIndex": 0, "explanation": "ils finirent."}, {"question": "Venir, il… au passé simple", "options": ["venit", "vint", "venait"], "correctIndex": 1, "explanation": "il vint."}];
+
+    let score = 0;
+    let answeredCount = 0;
+
+    const quizContainer = document.getElementById('quiz-container');
+    const scoreEl = document.getElementById('quiz-score');
+    const finishBanner = document.getElementById('quiz-finish');
+    const restartBtn = document.getElementById('restart-quiz');
+
+    function renderQuiz() {
+      score = 0;
+      answeredCount = 0;
+      scoreEl.textContent = '0';
+      finishBanner.classList.add('hidden');
+      quizContainer.innerHTML = '';
+
+      quizData.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-100';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'font-display font-bold text-slate-800 text-sm sm:text-base mb-3.5';
+        qTitle.innerHTML = `<span class="text-lavenderAccent mr-1.5">Q${qIndex + 1}.</span> ${item.question}`;
+        card.appendChild(qTitle);
+
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
+
+        const feedback = document.createElement('div');
+        feedback.className = 'hidden mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-xl';
+
+        item.options.forEach((optText, oIndex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-skySoft/60 hover:border-sky-300 transition-all text-left sm:text-center';
+          btn.textContent = optText;
+
+          btn.addEventListener('click', () => {
+            if (card.dataset.answered === 'true') return;
+            card.dataset.answered = 'true';
+            answeredCount++;
+
+            const allBtns = optionsGrid.querySelectorAll('button');
+            allBtns.forEach((b, idx) => {
+              b.disabled = true;
+              b.classList.remove('hover:bg-skySoft/60', 'hover:border-sky-300');
+              if (idx === item.correctIndex) {
+                b.className = 'px-3.5 py-2.5 rounded-xl border-2 border-emerald-400 bg-mintSoft text-emerald-900 text-sm font-bold text-left sm:text-center';
+              } else if (idx === oIndex && oIndex !== item.correctIndex) {
+                b.className = 'px-3.5 py-2.5 rounded-xl border-2 border-rose-300 bg-rose-50 text-rose-800 text-sm font-bold text-left sm:text-center';
+              } else {
+                b.classList.add('opacity-50');
+              }
+            });
+
+            if (oIndex === item.correctIndex) {
+              score++;
+              scoreEl.textContent = String(score);
+              feedback.className = 'mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-xl bg-mintSoft text-emerald-900 border border-emerald-200';
+              feedback.textContent = `Bravo ! ${item.explanation}`;
+            } else {
+              feedback.className = 'mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-xl bg-peachSoft text-orange-900 border border-orange-200';
+              feedback.textContent = `Pas tout à fait ! ${item.explanation}`;
+            }
+
+            if (answeredCount === quizData.length) {
+              showFinishBanner();
+            }
+          });
+
+          optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+        card.appendChild(feedback);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    function showFinishBanner() {
+      finishBanner.classList.remove('hidden');
+      if (score === 4) {
+        finishBanner.className = 'rounded-2xl p-5 text-center border bg-mintSoft border-emerald-200 text-emerald-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">🎉 Carton plein ! 4/4</p><p class="text-sm">Tu maîtrises ce chapitre !</p>`;
+      } else if (score >= 2) {
+        finishBanner.className = 'rounded-2xl p-5 text-center border bg-skySoft border-sky-200 text-sky-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">👏 Bien joué ! ${score}/4</p><p class="text-sm">Jette un œil à l'onglet Pièges et retente le sans-faute.</p>`;
+      } else {
+        finishBanner.className = 'rounded-2xl p-5 text-center border bg-lavenderSoft border-purple-200 text-purple-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">💪 Bon début ! ${score}/4</p><p class="text-sm">Relis les Cartes Flash puis clique sur Recommencer le quiz !</p>`;
+      }
+    }
+
+    restartBtn.addEventListener('click', renderQuiz);
+
+    // Initialize quiz
+    renderQuiz();
+  </script>
+</body>
+</html>

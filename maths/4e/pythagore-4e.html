@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mémo Brevet • Le Théorème de Pythagore (4e)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            bgBase: '#F8FAFC',
+            mintSoft: '#E6F9F0',
+            mintAccent: '#10B981',
+            skySoft: '#E0F2FE',
+            skyAccent: '#0EA5E9',
+            lavenderSoft: '#F3E8FF',
+            lavenderAccent: '#8B5CF6',
+            peachSoft: '#FFF1E6',
+            peachAccent: '#F97316',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 3D Flip Cards */
+    .perspective {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Accordion chevron rotation */
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide horizontal scrollbar on tab bar for mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Fade-in animation for tab switching */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-14">
+
+  <!-- Main Container: uniform max-width 960px across the whole page -->
+  <div class="max-w-5xl mx-auto w-full px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- Back link -->
+    <div class="mb-3 px-1">
+      <a href="../../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-500 hover:text-skyAccent transition-colors">
+        <span>←</span> Retour au menu
+      </a>
+    </div>
+
+    <!-- 1. Header -->
+    <header class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 mb-5 w-full">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-lavenderSoft text-lavenderAccent">
+          <span>📐</span> Maths • 4e
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-mintSoft text-emerald-700">
+          ✨ Objectif Brevet
+        </span>
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+        Le Théorème de Pythagore
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        La star des triangles rectangles ! Comprends la règle en 2 minutes, évite les pièges classiques et teste-toi avec le mini-quiz.
+      </p>
+    </header>
+
+    <!-- 2. Horizontal Tab Bar -->
+    <nav class="sticky top-3 z-20 mb-6 w-full" aria-label="Sections de la fiche">
+      <div class="bg-white/90 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-slate-200/70 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button data-tab="essentiel" class="tab-btn flex-1 min-w-[110px] whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-skyAccent text-white shadow-sm">
+          💡 L'essentiel
+        </button>
+        <button data-tab="flashcards" class="tab-btn flex-1 min-w-[120px] whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          🃏 Cartes Flash
+        </button>
+        <button data-tab="pieges" class="tab-btn flex-1 min-w-[100px] whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          ⚠️ Pièges
+        </button>
+        <button data-tab="quiz" class="tab-btn flex-1 min-w-[110px] whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+          🎯 Mini-Quiz
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="w-full">
+
+      <!-- 3. Section: L'essentiel -->
+      <section id="section-essentiel" class="tab-panel animate-fade-up space-y-5">
+
+        <!-- Formula & SVG Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="w-8 h-8 rounded-xl bg-skySoft text-skyAccent flex items-center justify-center text-base">📏</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-800">La formule magique</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <!-- Inline SVG Right Triangle ABC right-angled at A -->
+            <div class="bg-slate-50 rounded-2xl p-4 flex flex-col items-center justify-center border border-slate-100">
+              <svg viewBox="0 0 280 200" class="w-full max-w-[270px] h-auto" role="img" aria-label="Triangle ABC rectangle en A avec l'hypoténuse BC mise en évidence">
+                <!-- Right angle marker at A -->
+                <rect x="46" y="138" width="18" height="18" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2" rx="2" />
+                <!-- Triangle base fill -->
+                <polygon points="46,42 46,156 226,156" fill="#F8FAFC" />
+                <!-- Legs AB and AC -->
+                <line x1="46" y1="42" x2="46" y2="156" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round" />
+                <line x1="46" y1="156" x2="226" y2="156" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round" />
+                <!-- Hypotenuse BC -->
+                <line x1="46" y1="42" x2="226" y2="156" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+                <!-- Vertex dots -->
+                <circle cx="46" cy="42" r="5" fill="#1E293B" />
+                <circle cx="46" cy="156" r="5" fill="#1E293B" />
+                <circle cx="226" cy="156" r="5" fill="#1E293B" />
+                <!-- Labels -->
+                <text x="26" y="42" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" fill="#1E293B">B</text>
+                <text x="24" y="168" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" fill="#1E293B">A</text>
+                <text x="234" y="168" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" fill="#1E293B">C</text>
+                <!-- Side annotations -->
+                <text x="148" y="88" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#7C3AED" transform="rotate(32.3 148 88)">Hypoténuse (BC)</text>
+                <text x="115" y="178" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#0284C7">Côté [AC]</text>
+                <text x="18" y="102" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#0284C7" transform="rotate(-90 18 102)">Côté [AB]</text>
+              </svg>
+              <p class="text-xs text-slate-500 mt-1 text-center">
+                Le triangle <strong class="text-slate-700">ABC</strong> est rectangle en <strong class="text-sky-600">A</strong>.
+              </p>
+            </div>
+
+            <!-- Formula Box -->
+            <div class="space-y-4">
+              <div class="bg-lavenderSoft/80 border border-purple-200 rounded-2xl p-5 text-center">
+                <p class="text-xs font-bold uppercase tracking-wider text-purple-700 mb-1.5">Égalité de Pythagore</p>
+                <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  <span class="text-lavenderAccent">BC²</span> = <span class="text-skyAccent">AB²</span> + <span class="text-skyAccent">AC²</span>
+                </p>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Dans un <strong>triangle rectangle</strong>, le carré de l'<strong>hypoténuse</strong> (le plus grand côté, en face de l'angle droit) est égal à la somme des carrés des deux autres côtés.
+              </p>
+              <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-mintSoft px-3.5 py-2.5 rounded-xl w-full">
+                <span>💡</span> Astuce : commence toujours ta formule par le plus grand côté !
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-step Resolved Example -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-mintSoft text-mintAccent flex items-center justify-center text-base">✍️</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-800">Exemple résolu étape par étape</h2>
+          </div>
+
+          <div class="bg-skySoft/60 rounded-2xl p-4 text-sm text-slate-700 mb-4">
+            <strong>Énoncé :</strong> Le triangle ABC est rectangle en A, avec <strong>AB = 6 cm</strong> et <strong>AC = 8 cm</strong>. Calcule la longueur <strong>BC</strong>.
+          </div>
+
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">1</span>
+              <div>On précise la condition : "Le triangle ABC est rectangle en A. D'après le théorème de Pythagore :"</div>
+            </li>
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">2</span>
+              <div>On écrit l'égalité : <code class="font-bold text-lavenderAccent">BC² = AB² + AC²</code></div>
+            </li>
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">3</span>
+              <div>On remplace par les valeurs : <code class="font-semibold">BC² = 6² + 8² = 36 + 64 = 100</code></div>
+            </li>
+            <li class="flex gap-3 items-start bg-mintSoft/80 rounded-xl p-3.5 border border-emerald-200/70">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-mintAccent text-white font-bold text-xs flex items-center justify-center">4</span>
+              <div>On prend la racine carrée : <strong class="text-emerald-800">BC = √100 = 10 cm</strong> ✅</div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-mintSoft text-mintAccent flex items-center justify-center text-base">✂️</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-800">Calculer un côté de l'angle droit</h2>
+          </div>
+          <div class="bg-skySoft/60 rounded-2xl p-4 text-sm text-slate-700 mb-4"><strong>Énoncé :</strong> Le triangle RST est rectangle en S, avec <strong>RT = 13 cm</strong> et <strong>RS = 5 cm</strong>. Calcule <strong>ST</strong>.</div>
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">1</span>
+              <div>Le triangle RST est rectangle en S. D'après le théorème de Pythagore : <strong>RT² = RS² + ST²</strong></div>
+            </li>
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">2</span>
+              <div>On isole le côté cherché : ST² = RT² − RS²</div>
+            </li>
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">3</span>
+              <div>On remplace : ST² = 13² − 5² = 169 − 25 = 144</div>
+            </li>
+            <li class="flex gap-3 items-start bg-mintSoft/80 rounded-xl p-3.5 border border-emerald-200/70">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-mintAccent text-white font-bold text-xs flex items-center justify-center">4</span>
+              <div><strong>ST = √144 = 12 cm</strong> ✅ (plus petit que l'hypoténuse : c'est cohérent)</div>
+            </li>
+          </ol>
+        </div>
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-mintSoft text-mintAccent flex items-center justify-center text-base">🧮</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-800">Quand la racine ne tombe pas juste</h2>
+          </div>
+          <div class="bg-skySoft/60 rounded-2xl p-4 text-sm text-slate-700 mb-4"><strong>Énoncé :</strong> Le triangle MNP est rectangle en M, avec <strong>MN = 4 cm</strong> et <strong>MP = 7 cm</strong>. Calcule NP, arrondi au millimètre.</div>
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">1</span>
+              <div>Le triangle MNP est rectangle en M. D'après le théorème de Pythagore : <strong>NP² = MN² + MP²</strong></div>
+            </li>
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">2</span>
+              <div>NP² = 4² + 7² = 16 + 49 = 65</div>
+            </li>
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">3</span>
+              <div>NP = √65 (valeur exacte)</div>
+            </li>
+            <li class="flex gap-3 items-start bg-mintSoft/80 rounded-xl p-3.5 border border-emerald-200/70">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-mintAccent text-white font-bold text-xs flex items-center justify-center">4</span>
+              <div>À la calculatrice : <strong>NP ≈ 8,1 cm</strong> ✅</div>
+            </li>
+          </ol>
+        </div>
+        <!-- Reciprocal Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-lavenderSoft text-lavenderAccent flex items-center justify-center text-base">🔄</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-800">Et la réciproque ?</h2>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            Quand on connaît déjà les <strong>3 longueurs</strong> d'un triangle, on peut <strong>vérifier s'il est rectangle</strong>. On repère d'abord le <strong>plus grand côté</strong> (ici [BC]), puis on calcule <strong>séparément</strong> BC² et AB² + AC² :
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-mintSoft/70 border border-emerald-200/70 rounded-2xl p-4">
+              <p class="font-bold text-emerald-800 mb-1">✅ Si BC² = AB² + AC²</p>
+              <p class="text-slate-700">Alors le triangle ABC <strong>est rectangle en A</strong> (réciproque).</p>
+            </div>
+            <div class="bg-peachSoft/70 border border-orange-200/70 rounded-2xl p-4">
+              <p class="font-bold text-orange-800 mb-1">❌ Si BC² ≠ AB² + AC²</p>
+              <p class="text-slate-700">Alors le triangle ABC <strong>n'est pas rectangle</strong> (contraposée).</p>
+            </div>
+          </div>
+        </div>
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-mintSoft text-mintAccent flex items-center justify-center text-base">📝</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-800">Rédiger la réciproque</h2>
+          </div>
+          <div class="bg-skySoft/60 rounded-2xl p-4 text-sm text-slate-700 mb-4"><strong>Énoncé :</strong> Le triangle IJK est tel que IJ = 5 cm, IK = 12 cm et JK = 13 cm. Est-il rectangle ?</div>
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">1</span>
+              <div>Le plus grand côté est [JK] : JK² = 13² = 169</div>
+            </li>
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">2</span>
+              <div>D'autre part : IJ² + IK² = 5² + 12² = 25 + 144 = 169</div>
+            </li>
+            <li class="flex gap-3 items-start bg-mintSoft/80 rounded-xl p-3.5 border border-emerald-200/70">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-mintAccent text-white font-bold text-xs flex items-center justify-center">3</span>
+              <div>On constate que JK² = IJ² + IK². D'après la réciproque du théorème de Pythagore, <strong>le triangle IJK est rectangle en I</strong> ✅</div>
+            </li>
+          </ol>
+        </div>
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-mintSoft text-mintAccent flex items-center justify-center text-base">🚫</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-800">Rédiger la contraposée</h2>
+          </div>
+          <div class="bg-skySoft/60 rounded-2xl p-4 text-sm text-slate-700 mb-4"><strong>Énoncé :</strong> Le triangle EFG est tel que EF = 4 cm, EG = 5 cm et FG = 7 cm. Est-il rectangle ?</div>
+          <ol class="space-y-2.5 text-sm">
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">1</span>
+              <div>Le plus grand côté est [FG] : FG² = 7² = 49</div>
+            </li>
+            <li class="flex gap-3 items-start bg-slate-50 rounded-xl p-3.5">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-skyAccent text-white font-bold text-xs flex items-center justify-center">2</span>
+              <div>D'autre part : EF² + EG² = 4² + 5² = 16 + 25 = 41</div>
+            </li>
+            <li class="flex gap-3 items-start bg-mintSoft/80 rounded-xl p-3.5 border border-emerald-200/70">
+              <span class="w-6 h-6 shrink-0 rounded-full bg-mintAccent text-white font-bold text-xs flex items-center justify-center">3</span>
+              <div>On constate que FG² ≠ EF² + EG². D'après la contraposée du théorème de Pythagore, <strong>le triangle EFG n'est pas rectangle</strong>.</div>
+            </li>
+          </ol>
+        </div>
+        </section>
+
+      <!-- 4. Section: Cartes Flash (3D Flip Cards) -->
+      <section id="section-flashcards" class="tab-panel hidden animate-fade-up">
+        <div class="text-center mb-5">
+          <p class="text-sm text-slate-600">Touche ou clique sur une carte pour la retourner et vérifier ta réponse ! 👆</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+
+          <!-- Flashcard 1 -->
+          <div class="flip-card perspective h-60 cursor-pointer group" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-white rounded-3xl p-5 shadow-sm border border-sky-200/80 flex flex-col justify-between items-center text-center group-hover:shadow-md transition-shadow">
+                <span class="px-2.5 py-1 rounded-full bg-skySoft text-skyAccent text-xs font-bold">Question 1/3</span>
+                <p class="font-display font-bold text-slate-800 text-base leading-snug">
+                  Quel côté est l'hypoténuse ?
+                </p>
+                <span class="text-xs font-medium text-slate-400">Voir la réponse →</span>
+              </div>
+              <div class="flip-card-back bg-skySoft rounded-3xl p-5 shadow-sm border border-sky-300 flex flex-col justify-between items-center text-center">
+                <span class="px-2.5 py-1 rounded-full bg-white text-skyAccent text-xs font-bold">Réponse</span>
+                <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                  C'est le côté <strong>en face de l'angle droit</strong>. C'est aussi toujours le <strong>plus grand côté</strong> du triangle rectangle.
+                </p>
+                <span class="text-xs text-sky-700 font-semibold">↺ Retourner</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flashcard 2 -->
+          <div class="flip-card perspective h-60 cursor-pointer group" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-white rounded-3xl p-5 shadow-sm border border-purple-200/80 flex flex-col justify-between items-center text-center group-hover:shadow-md transition-shadow">
+                <span class="px-2.5 py-1 rounded-full bg-lavenderSoft text-lavenderAccent text-xs font-bold">Question 2/3</span>
+                <p class="font-display font-bold text-slate-800 text-base leading-snug">
+                  Comment trouver un petit côté ?
+                </p>
+                <span class="text-xs font-medium text-slate-400">Voir la réponse →</span>
+              </div>
+              <div class="flip-card-back bg-lavenderSoft rounded-3xl p-5 shadow-sm border border-purple-300 flex flex-col justify-between items-center text-center">
+                <span class="px-2.5 py-1 rounded-full bg-white text-lavenderAccent text-xs font-bold">Réponse</span>
+                <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                  On fait une <strong>soustraction</strong> : (petit côté)² = (hypoténuse)² - (autre petit côté)², puis on prend la racine carrée !
+                </p>
+                <span class="text-xs text-purple-700 font-semibold">↺ Retourner</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flashcard 3 -->
+          <div class="flip-card perspective h-60 cursor-pointer group" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-white rounded-3xl p-5 shadow-sm border border-emerald-200/80 flex flex-col justify-between items-center text-center group-hover:shadow-md transition-shadow">
+                <span class="px-2.5 py-1 rounded-full bg-mintSoft text-mintAccent text-xs font-bold">Question 3/3</span>
+                <p class="font-display font-bold text-slate-800 text-base leading-snug">
+                  À quoi sert la réciproque ?
+                </p>
+                <span class="text-xs font-medium text-slate-400">Voir la réponse →</span>
+              </div>
+              <div class="flip-card-back bg-mintSoft rounded-3xl p-5 shadow-sm border border-emerald-300 flex flex-col justify-between items-center text-center">
+                <span class="px-2.5 py-1 rounded-full bg-white text-mintAccent text-xs font-bold">Réponse</span>
+                <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                  À <strong>prouver qu'un triangle est rectangle</strong> (ou non) quand on connaît déjà les longueurs de ses 3 côtés.
+                </p>
+                <span class="text-xs text-emerald-700 font-semibold">↺ Retourner</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Section: Pièges (Accordion - strictly closed by default with Tailwind hidden) -->
+      <section id="section-pieges" class="tab-panel hidden animate-fade-up space-y-3">
+        <div class="bg-peachSoft/70 border border-orange-200 rounded-2xl p-4 mb-4 flex items-center gap-3">
+          <span class="text-2xl">🛡️</span>
+          <p class="text-sm text-slate-700">
+            Ces 3 erreurs font perdre des points faciles au Brevet. Touche chaque carte pour voir comment les éviter !
+          </p>
+        </div>
+
+        <!-- Trap 1 -->
+        <div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-orange-50/30 transition-colors" aria-expanded="false">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">1</span>
+              <span class="font-display font-bold text-slate-800 text-sm sm:text-base">
+                Oublier de dire que le triangle est rectangle
+              </span>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content hidden px-5 pb-4 pt-3 text-sm text-slate-600 space-y-2 border-t border-orange-100">
+            <p>Si tu écris directement <code class="bg-slate-100 px-1.5 py-0.5 rounded">BC² = AB² + AC²</code>, le correcteur risque de t'enlever des points.</p>
+            <p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">
+              ✅ Réflexe : écris toujours en première ligne : "Le triangle ABC est rectangle en A, donc d'après le théorème de Pythagore :".
+            </p>
+          </div>
+        </div>
+
+        <!-- Trap 2 -->
+        <div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-orange-50/30 transition-colors" aria-expanded="false">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">2</span>
+              <span class="font-display font-bold text-slate-800 text-sm sm:text-base">
+                Oublier la racine carrée à la fin
+              </span>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content hidden px-5 pb-4 pt-3 text-sm text-slate-600 space-y-2 border-t border-orange-100">
+            <p>Trouver <code class="bg-slate-100 px-1.5 py-0.5 rounded">BC² = 25</code> ne veut pas dire que le côté mesure 25 cm ! Tu as trouvé son <strong>carré</strong>, pas sa longueur.</p>
+            <p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">
+              ✅ Réflexe : termine toujours par <code class="font-bold">BC = √25 = 5 cm</code> et vérifie si ton résultat est cohérent sur le dessin.
+            </p>
+          </div>
+        </div>
+
+        <!-- Trap 3 -->
+        <div class="accordion-item bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-orange-50/30 transition-colors" aria-expanded="false">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 shrink-0 rounded-xl bg-peachSoft text-peachAccent font-bold flex items-center justify-center text-sm">3</span>
+              <span class="font-display font-bold text-slate-800 text-sm sm:text-base">
+                Confondre addition (+) et soustraction (-)
+              </span>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-peachAccent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content hidden px-5 pb-4 pt-3 text-sm text-slate-600 space-y-2 border-t border-orange-100">
+            <p>On n'additionne que pour trouver le plus grand côté (l'hypoténuse). Pour trouver un petit côté, on soustrait.</p>
+            <p class="bg-mintSoft/80 text-emerald-900 p-3 rounded-xl font-medium">
+              ✅ Réflexe : si le côté que tu calcules est plus grand que l'hypoténuse, c'est forcément une erreur de signe !
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Section: Mini-Quiz -->
+      <section id="section-quiz" class="tab-panel hidden animate-fade-up space-y-4">
+
+        <!-- Score Header Bar -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ton score</p>
+            <p class="font-display text-xl font-extrabold text-slate-800">
+              <span id="quiz-score" class="text-mintAccent">0</span> / 3
+            </p>
+          </div>
+          <button id="restart-quiz" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+            🔄 Recommencer
+          </button>
+        </div>
+
+        <!-- Quiz Questions Container -->
+        <div id="quiz-container" class="space-y-4"></div>
+
+        <!-- Final Encouragement Banner -->
+        <div id="quiz-finish" class="hidden rounded-3xl p-5 text-center border transition-all"></div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-xs text-slate-400 w-full">
+      Fiche mémo interactive • Niveau 4e • Prêt pour GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    // --- 1. Main Section Tabs Logic ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+
+        tabButtons.forEach((b) => {
+          b.classList.remove('bg-skyAccent', 'text-white', 'shadow-sm', 'font-bold');
+          b.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+        });
+        btn.classList.add('bg-skyAccent', 'text-white', 'shadow-sm', 'font-bold');
+        btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === `section-${target}`) {
+            panel.classList.remove('hidden');
+            panel.classList.remove('animate-fade-up');
+            void panel.offsetWidth;
+            panel.classList.add('animate-fade-up');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // --- 2. Accordion Logic ("Pièges") using strict hidden class ---
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const content = item.querySelector('.accordion-content');
+        const isOpen = item.classList.toggle('is-open');
+
+        content.classList.toggle('hidden', !isOpen);
+        trigger.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    // --- 3. Interactive Mini-Quiz Logic ---
+    const quizData = [
+      {
+        question: "Dans un triangle ABC rectangle en B, quel côté est l'hypoténuse ?",
+        options: ["[AB]", "[AC]", "[BC]"],
+        correctIndex: 1,
+        explanation: "L'angle droit est en B, donc le côté opposé (l'hypoténuse) est [AC]."
+      },
+      {
+        question: "DEF est rectangle en D, avec DE = 3 cm et DF = 4 cm. Quelle est la longueur EF ?",
+        options: ["5 cm", "7 cm", "25 cm"],
+        correctIndex: 0,
+        explanation: "EF² = 3² + 4² = 9 + 16 = 25, donc EF = √25 = 5 cm."
+      },
+      {
+        question: "Un triangle a pour côtés 6 cm, 8 cm et 10 cm. Est-il rectangle ?",
+        options: ["Oui, car 6² + 8² = 10²", "Non, il est trop grand", "On ne peut pas savoir"],
+        correctIndex: 0,
+        explanation: "6² + 8² = 36 + 64 = 100 et 10² = 100. D'après la réciproque, il est bien rectangle."
+      }
+    ];
+
+    let score = 0;
+    let answeredCount = 0;
+
+    const quizContainer = document.getElementById('quiz-container');
+    const scoreEl = document.getElementById('quiz-score');
+    const finishBanner = document.getElementById('quiz-finish');
+    const restartBtn = document.getElementById('restart-quiz');
+
+    function renderQuiz() {
+      score = 0;
+      answeredCount = 0;
+      scoreEl.textContent = '0';
+      finishBanner.classList.add('hidden');
+      quizContainer.innerHTML = '';
+
+      quizData.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-5 shadow-sm border border-slate-100';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'font-display font-bold text-slate-800 text-sm sm:text-base mb-3.5';
+        qTitle.innerHTML = `<span class="text-lavenderAccent mr-1.5">Q${qIndex + 1}.</span> ${item.question}`;
+        card.appendChild(qTitle);
+
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
+
+        const feedback = document.createElement('div');
+        feedback.className = 'hidden mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-2xl';
+
+        item.options.forEach((optText, oIndex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-skySoft/60 hover:border-sky-300 transition-all text-left sm:text-center';
+          btn.textContent = optText;
+
+          btn.addEventListener('click', () => {
+            if (card.dataset.answered === 'true') return;
+            card.dataset.answered = 'true';
+            answeredCount++;
+
+            const allBtns = optionsGrid.querySelectorAll('button');
+            allBtns.forEach((b, idx) => {
+              b.disabled = true;
+              b.classList.remove('hover:bg-skySoft/60', 'hover:border-sky-300');
+              if (idx === item.correctIndex) {
+                b.className = 'px-3.5 py-2.5 rounded-xl border-2 border-emerald-400 bg-mintSoft text-emerald-900 text-sm font-bold text-left sm:text-center';
+              } else if (idx === oIndex && oIndex !== item.correctIndex) {
+                b.className = 'px-3.5 py-2.5 rounded-xl border-2 border-rose-300 bg-rose-50 text-rose-800 text-sm font-bold text-left sm:text-center';
+              } else {
+                b.classList.add('opacity-50');
+              }
+            });
+
+            if (oIndex === item.correctIndex) {
+              score++;
+              scoreEl.textContent = String(score);
+              feedback.className = 'mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-2xl bg-mintSoft text-emerald-900 border border-emerald-200';
+              feedback.textContent = `Bravo ! ${item.explanation}`;
+            } else {
+              feedback.className = 'mt-3.5 text-xs sm:text-sm font-medium p-3 rounded-2xl bg-peachSoft text-orange-900 border border-orange-200';
+              feedback.textContent = `Pas tout à fait ! ${item.explanation}`;
+            }
+
+            if (answeredCount === quizData.length) {
+              showFinishBanner();
+            }
+          });
+
+          optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+        card.appendChild(feedback);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    function showFinishBanner() {
+      finishBanner.classList.remove('hidden');
+      if (score === 3) {
+        finishBanner.className = 'rounded-3xl p-5 text-center border bg-mintSoft border-emerald-200 text-emerald-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">🎉 Carton plein ! 3/3</p><p class="text-sm">Tu maîtrises déjà Pythagore comme un pro du Brevet !</p>`;
+      } else if (score === 2) {
+        finishBanner.className = 'rounded-3xl p-5 text-center border bg-skySoft border-sky-200 text-sky-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">👏 Super score ! 2/3</p><p class="text-sm">Encore un petit coup d'oeil sur l'onglet Pièges et c'est le sans-faute.</p>`;
+      } else {
+        finishBanner.className = 'rounded-3xl p-5 text-center border bg-lavenderSoft border-purple-200 text-purple-900';
+        finishBanner.innerHTML = `<p class="font-display text-lg font-extrabold mb-1">💪 Bon début ! ${score}/3</p><p class="text-sm">Relis les Cartes Flash puis clique sur Recommencer, tu vas tout déchirer !</p>`;
+      }
+    }
+
+    restartBtn.addEventListener('click', renderQuiz);
+
+    // Initialize quiz on load
+    renderQuiz();
+  </script>
+</body>
+</html>
